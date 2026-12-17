@@ -164,8 +164,10 @@
     ];
     let liveItems=[...defaultLive],pendingItems=[];
     try{liveItems=JSON.parse(localStorage.getItem("bd_live_tiles_v4")||"null")||[...defaultLive];pendingItems=JSON.parse(localStorage.getItem("bd_pending_tiles_v4")||"[]")}catch(e){}
+    liveItems=liveItems.filter(i=>i.title?.trim().toUpperCase()!=="ORÉLIA");
+    pendingItems=pendingItems.filter(i=>i.title?.trim().toUpperCase()!=="ORÉLIA");
     const save=()=>{try{localStorage.setItem("bd_live_tiles_v4",JSON.stringify(liveItems));localStorage.setItem("bd_pending_tiles_v4",JSON.stringify(pendingItems))}catch(e){}};
-
+    save();
     const wrap=document.getElementById("boardWrap"),canvas=document.getElementById("wallCanvas"),ctx=canvas.getContext("2d");
     let cw=360,ch=480,dpr=1,boardSize=340,offsetX=10,offsetY=10,filterTier="all",selected={x:45,y:46,tier:"1x1"},uploadedBase64="",imgCache={};
 
