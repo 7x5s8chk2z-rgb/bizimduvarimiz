@@ -179,7 +179,7 @@
     }
     function clamp(){const m=44;offsetX=Math.min(cw-m,Math.max(m-boardSize,offsetX));offsetY=Math.min(ch-m,Math.max(m-boardSize,offsetY))}
     function zoom(factor,cx=cw/2,cy=ch/2){
-      const min=Math.min(cw,ch)-20,max=2800,newSize=Math.max(min,Math.min(max,boardSize*factor));if(Math.abs(newSize-boardSize)<.5)return;
+      const min=Math.min(cw,ch)-20,max=5000,newSize=Math.max(min,Math.min(max,boardSize*factor));if(Math.abs(newSize-boardSize)<.5)return;
       const rx=(cx-offsetX)/boardSize,ry=(cy-offsetY)/boardSize;boardSize=newSize;offsetX=cx-rx*boardSize;offsetY=cy-ry*boardSize;clamp();draw();
     }
     function focusTile(x,y,target=12){boardSize=Math.max(boardSize,target*100);const u=boardSize/100;offsetX=cw/2-(x+.5)*u;offsetY=ch/2-(y+.5)*u;clamp();draw()}
