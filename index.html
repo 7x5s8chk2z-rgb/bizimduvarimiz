@@ -156,10 +156,10 @@
     }
     function clamp(){const m=44;offsetX=Math.min(cw-m,Math.max(m-boardWidth,offsetX));offsetY=Math.min(ch-m,Math.max(m-boardHeight,offsetY))}
     function zoom(factor,cx=cw/2,cy=ch/2){
-      const min=Math.min(ch,cw*BOARD_ROWS/BOARD_COLS)-20,max=5000,newSize=Math.max(min,Math.min(max,boardSize*factor));if(Math.abs(newSize-boardSize)<.5)return;
+      const min=Math.min(ch,cw*BOARD_ROWS/BOARD_COLS)-20,max=12000,newSize=Math.max(min,Math.min(max,boardSize*factor));if(Math.abs(newSize-boardSize)<.5)return;
       const rx=(cx-offsetX)/boardWidth,ry=(cy-offsetY)/boardHeight;boardSize=newSize;boardWidth=boardSize*BOARD_COLS/BOARD_ROWS;boardHeight=boardSize;offsetX=cx-rx*boardWidth;offsetY=cy-ry*boardHeight;clamp();draw();
     }
-    function focusTile(x,y,target=12){boardSize=Math.max(boardSize,target*BOARD_ROWS);boardWidth=boardSize*BOARD_COLS/BOARD_ROWS;boardHeight=boardSize;const ux=boardWidth/BOARD_COLS,uy=boardHeight/BOARD_ROWS;offsetX=cw/2-(x+.5)*ux;offsetY=ch/2-(y+.5)*uy;clamp();draw()}
+    function focusTile(x,y,target=30){boardSize=Math.max(boardSize,target*BOARD_ROWS);boardWidth=boardSize*BOARD_COLS/BOARD_ROWS;boardHeight=boardSize;const ux=boardWidth/BOARD_COLS,uy=boardHeight/BOARD_ROWS;offsetX=cw/2-(x+.5)*ux;offsetY=ch/2-(y+.5)*uy;clamp();draw()}
     function zoneAt(x,y){return null}
     function liveAt(x,y){for(const i of liveItems){const s=TIERS[i.tier]?.size||1;if(x>=i.x&&x<i.x+s&&y>=i.y&&y<i.y+s)return i}return null}
     function isFree(x,y,size){if(x<0||y<0||x+size>BOARD_COLS||y+size>BOARD_ROWS)return false;for(const i of liveItems){const s=TIERS[i.tier]?.size||1;if(x<i.x+s&&x+size>i.x&&y<i.y+s&&y+size>i.y)return false}return true}
@@ -197,7 +197,7 @@
     window.addEventListener("mousemove",e=>{if(!isPanning)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.hypot(dx,dy)>=8)moved=true;offsetX=startOffX+dx;offsetY=startOffY+dy;clamp();draw()});
     window.addEventListener("mouseup",e=>{if(!isPanning)return;isPanning=false;if(!moved&&e.target===canvas)handleTap(e.clientX,e.clientY)});
 
-    document.getElementById("btnZoomIn").onclick=()=>zoom(1.4);document.getElementById("btnZoomOut").onclick=()=>zoom(.7);document.getElementById("btnFit").onclick=()=>fit(true);
+    document.getElementById("btnZoomIn").onclick=()=>zoom(1.65);document.getElementById("btnZoomOut").onclick=()=>zoom(.6);document.getElementById("btnFit").onclick=()=>fit(true);
     document.querySelectorAll(".pkg-btn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".pkg-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");filterTier=b.dataset.tier;if(filterTier!=="all"){selected=firstSpot(filterTier);focusTile(selected.x,selected.y)}syncUI()});
 
     document.getElementById("btnUpload").onclick=()=>{uploadedBase64="";document.getElementById("previewBox").style.display="none";document.getElementById("upNotice").classList.remove("show");syncUI();document.getElementById("uploadModal").classList.add("open")};
@@ -207,8 +207,8 @@
 
     function openDetail(i){const t=TIERS[i.tier]||TIERS["1x1"];document.getElementById("detTitle").textContent=i.title;document.getElementById("detBody").innerHTML=`${i.image?`<img src="${i.image}" alt="${i.title}" style="width:100%;max-height:200px;object-fit:cover;border-radius:8px">`:""}<div style="font-size:12px;color:#9ca3af;background:#121318;padding:9px 11px;border-radius:8px">Konum: <strong style="color:#fff">X:${i.x}, Y:${i.y}</strong> • <span style="color:${t.color};font-weight:700">${t.name}</span></div>${i.link?`<a href="${i.link.startsWith("http")?i.link:"https://"+i.link}" target="_blank" rel="noopener" class="submit-btn">Bağlantıya Git ↗</a>`:""}`;document.getElementById("detailModal").classList.add("open")}
     document.getElementById("btnSearch").onclick=()=>{coordX.value=selected.x;coordY.value=selected.y;document.getElementById("searchModal").classList.add("open")};
-    document.getElementById("btnGoCoord").onclick=()=>{const x=Math.max(0,Math.min(BOARD_COLS-1,parseInt(coordX.value||"0"))),y=Math.max(0,Math.min(BOARD_ROWS-1,parseInt(coordY.value||"0")));selected={x,y,tier:"1x1"};focusTile(selected.x,selected.y,14);syncUI();searchModal.classList.remove("open")};
-    document.getElementById("btnGoSearch").onclick=()=>{const q=searchBox.value.trim().toLowerCase(),found=liveItems.find(i=>i.title.toLowerCase().includes(q));if(found){selected={x:found.x,y:found.y,tier:found.tier};focusTile(found.x,found.y,14);syncUI();searchModal.classList.remove("open");openDetail(found)}};
+    document.getElementById("btnGoCoord").onclick=()=>{const x=Math.max(0,Math.min(BOARD_COLS-1,parseInt(coordX.value||"0"))),y=Math.max(0,Math.min(BOARD_ROWS-1,parseInt(coordY.value||"0")));selected={x,y,tier:"1x1"};focusTile(selected.x,selected.y,30);syncUI();searchModal.classList.remove("open")};
+    document.getElementById("btnGoSearch").onclick=()=>{const q=searchBox.value.trim().toLowerCase(),found=liveItems.find(i=>i.title.toLowerCase().includes(q));if(found){selected={x:found.x,y:found.y,tier:found.tier};focusTile(found.x,found.y,30);syncUI();searchModal.classList.remove("open");openDetail(found)}};
 
     document.getElementById("brandLogo").onclick=()=>{adminErr.style.display="none";adminModal.classList.add("open")};
     document.getElementById("btnAdminAuth").onclick=()=>{if(adminPass.value.trim()==="757"){adminAuth.style.display="none";adminPanel.style.display="flex";renderAdmin()}else adminErr.style.display="block"};
