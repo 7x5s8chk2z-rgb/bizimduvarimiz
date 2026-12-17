@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <link rel="icon" href="data:,">
-  <title>bizimduvarimiz — 10.000 Kare</title>
+  <title>bizimduvarimiz — 30.000 Kare</title>
   <style>
     :root {
       --bg:#121318; --panel:#15171e; --panel2:#1d202a; --line:rgba(255,255,255,.11);
@@ -61,15 +61,11 @@
       <span class="brand-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       <span>bizimduvarimiz</span>
     </button>
-    <div class="counter"><strong id="filledCount">56</strong> / 10.000 kare doldu</div>
+    <div class="counter"><strong id="filledCount">0</strong> / 30.000 kare doldu</div>
   </header>
 
-  <nav class="pkg-bar" aria-label="Paket filtreleri">
-    <button class="pkg-btn active" data-tier="all" type="button">Tümü</button>
-    <button class="pkg-btn" data-tier="8x8" type="button"><span class="dot" style="background:#f59e0b"></span>8×8 Kraliyet (2.500₺)</button>
-    <button class="pkg-btn" data-tier="4x4" type="button"><span class="dot" style="background:#38bdf8"></span>4×4 VIP (500₺)</button>
-    <button class="pkg-btn" data-tier="2x2" type="button"><span class="dot" style="background:#c084fc"></span>2×2 Altın (200₺)</button>
-    <button class="pkg-btn" data-tier="1x1" type="button"><span class="dot" style="background:#10b981"></span>1×1 Standart (50₺)</button>
+  <nav class="pkg-bar" aria-label="Tek kare seçeneği">
+    <button class="pkg-btn active" data-tier="1x1" type="button"><span class="dot" style="background:#10b981"></span>Tek Kare (35₺)</button>
   </nav>
 
   <main class="board-wrap" id="boardWrap">
@@ -82,9 +78,9 @@
   </main>
 
   <footer class="bottom-area">
-    <div class="sel-strip"><span id="selSummary">1×1 Standart (50 TL) • X:45 Y:46</span><span id="selState">Boş</span></div>
+    <div class="sel-strip"><span id="selSummary">Tek Kare (35 TL) • X:90 Y:70</span><span id="selState">Boş</span></div>
     <div class="dock">
-      <a class="btn-buy" id="btnBuy" href="https://www.shopier.com/Bizimduvar/54358724" target="_blank" rel="noopener">Kare al - 50 TL</a>
+      <a class="btn-buy" id="btnBuy" href="https://www.shopier.com/Bizimduvar/54358724" target="_blank" rel="noopener">Kare al - 35 TL</a>
       <button class="btn-upload" id="btnUpload" type="button">Görsel yükle</button>
       <button class="btn-search" id="btnSearch" type="button" aria-label="Ara">⌕</button>
     </div>
@@ -94,9 +90,9 @@
     <div class="modal-card">
       <div class="modal-head"><h3>Görsel Yükle</h3><button class="modal-x" data-close="uploadModal" type="button">✕</button></div>
       <form class="modal-body" id="uploadForm">
-        <p style="font-size:12px;color:#9ca3af">Duvarda paketine uygun boş bir yer seç, sipariş numaranı gir ve görselini yükle.</p>
+        <p style="font-size:12px;color:#9ca3af">Duvarda boş bir kare seç, sipariş numaranı gir ve görselini yükle.</p>
         <div class="field"><label>Shopier Sipariş Numarası</label><input class="input" id="upOrder" required placeholder="Örn. 54358724"></div>
-        <div class="field"><label>Karenin Yeri</label><button class="spot-picker" id="btnPickSpot" type="button"><span id="pickSpotLabel">Seçili yer: X:45, Y:46</span><strong style="color:#a67c52">Değiştir →</strong></button></div>
+        <div class="field"><label>Karenin Yeri</label><button class="spot-picker" id="btnPickSpot" type="button"><span id="pickSpotLabel">Seçili yer: X:90, Y:70</span><strong style="color:#a67c52">Değiştir →</strong></button></div>
         <div class="field"><label>Marka Adı / Başlık</label><input class="input" id="upTitle" required placeholder="Örn. CARVELLI veya @kullanici"></div>
         <div class="field"><label>Bağlantı Linki (İsteğe bağlı)</label><input class="input" id="upLink" placeholder="instagram.com/hesabiniz"></div>
         <div class="field"><label>Görsel Seç</label><input class="input" id="upFile" type="file" accept="image/*" required style="padding:7px">
@@ -113,7 +109,7 @@
     <div class="modal-card">
       <div class="modal-head"><h3>Koordinat veya İsim Ara</h3><button class="modal-x" data-close="searchModal" type="button">✕</button></div>
       <div class="modal-body">
-        <div class="coord-row"><input class="input" id="coordX" type="number" min="0" max="99" placeholder="X (0-99)"><input class="input" id="coordY" type="number" min="0" max="99" placeholder="Y (0-99)"></div>
+        <div class="coord-row"><input class="input" id="coordX" type="number" min="0" max="199" placeholder="X (0-199)"><input class="input" id="coordY" type="number" min="0" max="149" placeholder="Y (0-149)"></div>
         <button class="submit-btn" id="btnGoCoord" type="button">Koordinata Git</button>
         <input class="input" id="searchBox" placeholder="İsim ara: CARVELLI, ORÉLIA...">
         <button class="submit-btn" id="btnGoSearch" type="button" style="background:#2c3140">İsimle Ara</button>
@@ -139,77 +135,58 @@
   </div>
 
   <script>
-    const SHOPIER={
-      "1x1":"https://www.shopier.com/Bizimduvar/54358724",
-      "2x2":"https://www.shopier.com/Bizimduvar/54358907",
-      "4x4":"https://www.shopier.com/Bizimduvar/54358943",
-      "8x8":"https://www.shopier.com/Bizimduvar/54358985"
-    };
-    const TIERS={
-      "8x8":{name:"8×8 Kraliyet",size:8,price:"2.500 TL",color:"#f59e0b"},
-      "4x4":{name:"4×4 VIP",size:4,price:"500 TL",color:"#38bdf8"},
-      "2x2":{name:"2×2 Altın",size:2,price:"200 TL",color:"#c084fc"},
-      "1x1":{name:"1×1 Standart",size:1,price:"50 TL",color:"#10b981"}
-    };
+    const BOARD_COLS=200,BOARD_ROWS=150;
+    const SHOPIER={"1x1":"https://www.shopier.com/Bizimduvar/54358724"};
+    const TIERS={"1x1":{name:"Tek Kare",size:1,price:"35 TL",color:"#10b981"}};
     const ZONES=[];
-    [[36,38],[46,38],[56,38],[36,48],[46,48],[56,48],[36,58],[46,58],[56,58]].forEach(([x,y])=>ZONES.push({tier:"8x8",x,y}));
-    const vip=[[30,52],[48,68],[46,30],[68,50],[68,44],[56,32],[40,30],[48,74],[52,24],[66,56],[30,44],[68,38],[74,46],[44,24],[28,58],[18,48],[40,70],[62,32],[72,56],[34,32],[24,48],[48,16],[20,54],[30,64],[64,68],[58,72],[42,78],[80,46],[22,42],[34,26],[50,80],[82,52],[34,70],[12,48],[76,38],[60,22],[70,64],[24,64],[50,10],[70,30],[54,16],[28,32],[30,38],[36,18],[56,78],[86,46],[34,76],[42,84],[52,86],[8,6]];
-    vip.forEach(([x,y])=>ZONES.push({tier:"4x4",x,y}));
-    const gold=[[84,96],[94,54],[32,16],[12,88],[30,90],[78,30],[38,94],[16,26],[70,94],[4,68],[20,24],[68,88],[60,92],[34,8],[68,2],[78,78],[42,96],[44,20],[12,42],[80,62],[88,66],[70,18],[2,96],[4,86],[4,10],[96,72],[88,32],[8,76],[4,42],[76,24],[76,94],[28,24],[30,84],[20,4],[72,74],[38,84],[14,62],[28,8],[42,16],[46,4],[84,82],[8,84],[80,68],[94,92],[36,2],[16,36],[32,96],[20,90],[24,20],[94,58],[18,32],[76,8],[42,4],[26,4],[80,2],[10,16],[60,10],[94,8],[18,18],[26,74],[96,68],[90,88],[40,8],[78,88],[14,32],[6,52],[8,56],[86,78],[4,34],[96,44],[6,26],[10,66],[32,22],[4,64],[84,6],[78,72],[2,24],[64,96],[74,14],[90,18],[92,50],[16,6],[94,30],[24,30],[80,84],[2,74],[80,18],[34,88],[94,20],[96,82],[16,10],[94,78],[90,82],[92,96],[82,90],[82,58],[6,16],[86,36],[68,22],[84,74]];
-    gold.forEach(([x,y])=>ZONES.push({tier:"2x2",x,y}));
 
-    const defaultLive=[
-      {id:"s1",tier:"4x4",x:66,y:28,title:"CARVELLI PRIVÉ",link:"https://instagram.com",image:""},
-      {id:"s3",tier:"1x1",x:45,y:44,title:"BİZİM DUVAR",link:"",image:""}
-    ];
+    const defaultLive=[];
     let liveItems=[...defaultLive],pendingItems=[];
-    try{liveItems=JSON.parse(localStorage.getItem("bd_live_tiles_v4")||"null")||[...defaultLive];pendingItems=JSON.parse(localStorage.getItem("bd_pending_tiles_v4")||"[]")}catch(e){}
-    liveItems=liveItems.filter(i=>i.title?.trim().toUpperCase()!=="ORÉLIA");
-    pendingItems=pendingItems.filter(i=>i.title?.trim().toUpperCase()!=="ORÉLIA");
-    const save=()=>{try{localStorage.setItem("bd_live_tiles_v4",JSON.stringify(liveItems));localStorage.setItem("bd_pending_tiles_v4",JSON.stringify(pendingItems))}catch(e){}};
+    try{liveItems=JSON.parse(localStorage.getItem("bd_live_tiles_v5")||"null")||[...defaultLive];pendingItems=JSON.parse(localStorage.getItem("bd_pending_tiles_v5")||"[]")}catch(e){}
+    const save=()=>{try{localStorage.setItem("bd_live_tiles_v5",JSON.stringify(liveItems));localStorage.setItem("bd_pending_tiles_v5",JSON.stringify(pendingItems))}catch(e){}};
     save();
     const wrap=document.getElementById("boardWrap"),canvas=document.getElementById("wallCanvas"),ctx=canvas.getContext("2d");
-    let cw=360,ch=480,dpr=1,boardSize=340,offsetX=10,offsetY=10,filterTier="all",selected={x:45,y:46,tier:"1x1"},uploadedBase64="",imgCache={};
+    let cw=360,ch=480,dpr=1,boardSize=340,boardWidth=454,boardHeight=340,offsetX=10,offsetY=10,filterTier="all",selected={x:90,y:70,tier:"1x1"},uploadedBase64="",imgCache={};
 
     function fit(reset=true){
       const r=wrap.getBoundingClientRect();cw=Math.max(200,Math.floor(r.width));ch=Math.max(200,Math.floor(r.height));dpr=Math.min(2,devicePixelRatio||1);
       canvas.width=cw*dpr;canvas.height=ch*dpr;
-      if(reset){boardSize=Math.max(200,Math.floor(Math.min(cw,ch)-20));offsetX=(cw-boardSize)/2;offsetY=(ch-boardSize)/2}
+      if(reset){boardSize=Math.max(150,Math.floor(Math.min(ch,cw*BOARD_ROWS/BOARD_COLS)-20));boardWidth=boardSize*BOARD_COLS/BOARD_ROWS;boardHeight=boardSize;offsetX=(cw-boardWidth)/2;offsetY=(ch-boardHeight)/2}
       draw();
     }
-    function clamp(){const m=44;offsetX=Math.min(cw-m,Math.max(m-boardSize,offsetX));offsetY=Math.min(ch-m,Math.max(m-boardSize,offsetY))}
+    function clamp(){const m=44;offsetX=Math.min(cw-m,Math.max(m-boardWidth,offsetX));offsetY=Math.min(ch-m,Math.max(m-boardHeight,offsetY))}
     function zoom(factor,cx=cw/2,cy=ch/2){
-      const min=Math.min(cw,ch)-20,max=5000,newSize=Math.max(min,Math.min(max,boardSize*factor));if(Math.abs(newSize-boardSize)<.5)return;
-      const rx=(cx-offsetX)/boardSize,ry=(cy-offsetY)/boardSize;boardSize=newSize;offsetX=cx-rx*boardSize;offsetY=cy-ry*boardSize;clamp();draw();
+      const min=Math.min(ch,cw*BOARD_ROWS/BOARD_COLS)-20,max=5000,newSize=Math.max(min,Math.min(max,boardSize*factor));if(Math.abs(newSize-boardSize)<.5)return;
+      const rx=(cx-offsetX)/boardWidth,ry=(cy-offsetY)/boardHeight;boardSize=newSize;boardWidth=boardSize*BOARD_COLS/BOARD_ROWS;boardHeight=boardSize;offsetX=cx-rx*boardWidth;offsetY=cy-ry*boardHeight;clamp();draw();
     }
-    function focusTile(x,y,target=12){boardSize=Math.max(boardSize,target*100);const u=boardSize/100;offsetX=cw/2-(x+.5)*u;offsetY=ch/2-(y+.5)*u;clamp();draw()}
-    function zoneAt(x,y){for(const z of ZONES){const s=TIERS[z.tier].size;if(x>=z.x&&x<z.x+s&&y>=z.y&&y<z.y+s)return z}return null}
+    function focusTile(x,y,target=12){boardSize=Math.max(boardSize,target*BOARD_ROWS);boardWidth=boardSize*BOARD_COLS/BOARD_ROWS;boardHeight=boardSize;const ux=boardWidth/BOARD_COLS,uy=boardHeight/BOARD_ROWS;offsetX=cw/2-(x+.5)*ux;offsetY=ch/2-(y+.5)*uy;clamp();draw()}
+    function zoneAt(x,y){return null}
     function liveAt(x,y){for(const i of liveItems){const s=TIERS[i.tier]?.size||1;if(x>=i.x&&x<i.x+s&&y>=i.y&&y<i.y+s)return i}return null}
-    function isFree(x,y,size){if(x<0||y<0||x+size>100||y+size>100)return false;for(const i of liveItems){const s=TIERS[i.tier]?.size||1;if(x<i.x+s&&x+size>i.x&&y<i.y+s&&y+size>i.y)return false}return true}
-    function firstSpot(tier){if(tier==="1x1"){for(let y=0;y<100;y++)for(let x=0;x<100;x++)if(!zoneAt(x,y)&&isFree(x,y,1))return{x,y,tier};}const size=TIERS[tier].size;for(const z of ZONES.filter(z=>z.tier===tier))if(isFree(z.x,z.y,size))return{x:z.x,y:z.y,tier};return{x:45,y:46,tier:"1x1"}}
+    function isFree(x,y,size){if(x<0||y<0||x+size>BOARD_COLS||y+size>BOARD_ROWS)return false;for(const i of liveItems){const s=TIERS[i.tier]?.size||1;if(x<i.x+s&&x+size>i.x&&y<i.y+s&&y+size>i.y)return false}return true}
+    function firstSpot(tier){for(let y=0;y<BOARD_ROWS;y++)for(let x=0;x<BOARD_COLS;x++)if(isFree(x,y,1))return{x,y,tier:"1x1"};return{x:90,y:70,tier:"1x1"}}
 
     function draw(){
       ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle="#0e1015";ctx.fillRect(0,0,cw,ch);
-      ctx.fillStyle="#181b24";ctx.fillRect(offsetX,offsetY,boardSize,boardSize);const u=boardSize/100;
-      ctx.fillStyle="rgba(255,255,255,.06)";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font=`800 ${Math.max(16,boardSize*.085)}px sans-serif`;ctx.fillText("bizimduvarimiz",offsetX+boardSize/2,offsetY+boardSize/2);
+      ctx.fillStyle="#181b24";ctx.fillRect(offsetX,offsetY,boardWidth,boardHeight);const ux=boardWidth/BOARD_COLS,uy=boardHeight/BOARD_ROWS;
+      ctx.fillStyle="rgba(255,255,255,.06)";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font=`800 ${Math.max(16,boardHeight*.085)}px sans-serif`;ctx.fillText("bizimduvarimiz",offsetX+boardWidth/2,offsetY+boardHeight/2);
       ctx.beginPath();ctx.strokeStyle="rgba(255,255,255,.18)";ctx.lineWidth=1;
-      for(let i=0;i<=100;i++){const p=Math.round(offsetX+i*u)+.5,q=Math.round(offsetY+i*u)+.5;ctx.moveTo(p,offsetY);ctx.lineTo(p,offsetY+boardSize);ctx.moveTo(offsetX,q);ctx.lineTo(offsetX+boardSize,q)}ctx.stroke();
-      ZONES.forEach(z=>{const t=TIERS[z.tier],dim=filterTier!=="all"&&filterTier!==z.tier,x=offsetX+z.x*u,y=offsetY+z.y*u,w=t.size*u;ctx.save();ctx.globalAlpha=dim?.16:1;ctx.fillStyle=t.color+"28";ctx.fillRect(x,y,w,w);ctx.strokeStyle=t.color;ctx.lineWidth=u>=8?1.6:1.1;ctx.strokeRect(x,y,w,w);if(w>=16){ctx.fillStyle=t.color;ctx.font=`800 ${Math.max(7,w*.25)}px sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(z.tier==="8x8"?"8×8":z.tier,x+w/2,y+w/2)}ctx.restore()});
-      liveItems.forEach(i=>{const t=TIERS[i.tier]||TIERS["1x1"],dim=filterTier!=="all"&&filterTier!==i.tier,x=offsetX+i.x*u,y=offsetY+i.y*u,w=t.size*u;ctx.save();ctx.globalAlpha=dim?.25:1;ctx.fillStyle="rgba(255,255,255,.24)";ctx.fillRect(x,y,w,w);
-        if(i.image){if(!imgCache[i.image]){const im=new Image();im.onload=draw;im.src=i.image;imgCache[i.image]=im}const im=imgCache[i.image];if(im.complete&&im.naturalWidth)ctx.drawImage(im,x,y,w,w)}
-        else if(w>=12){ctx.fillStyle="#fff";ctx.font=`700 ${Math.max(6,w*.18)}px sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(i.title.slice(0,12),x+w/2,y+w/2)}
+      for(let i=0;i<=BOARD_COLS;i++){const p=Math.round(offsetX+i*ux)+.5;ctx.moveTo(p,offsetY);ctx.lineTo(p,offsetY+boardHeight)}
+      for(let i=0;i<=BOARD_ROWS;i++){const q=Math.round(offsetY+i*uy)+.5;ctx.moveTo(offsetX,q);ctx.lineTo(offsetX+boardWidth,q)}ctx.stroke();
+      liveItems.forEach(i=>{const t=TIERS[i.tier]||TIERS["1x1"],x=offsetX+i.x*ux,y=offsetY+i.y*uy,w=t.size*ux,h=t.size*uy;ctx.save();ctx.fillStyle="rgba(255,255,255,.24)";ctx.fillRect(x,y,w,h);
+        if(i.image){if(!imgCache[i.image]){const im=new Image();im.onload=draw;im.src=i.image;imgCache[i.image]=im}const im=imgCache[i.image];if(im.complete&&im.naturalWidth)ctx.drawImage(im,x,y,w,h)}
+        else if(w>=12){ctx.fillStyle="#fff";ctx.font=`700 ${Math.max(6,w*.18)}px sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(i.title.slice(0,12),x+w/2,y+h/2)}
         ctx.strokeStyle=t.color;ctx.lineWidth=1.6;ctx.strokeRect(x,y,w,w);ctx.restore()});
-      const t=TIERS[selected.tier],x=offsetX+selected.x*u,y=offsetY+selected.y*u,w=t.size*u;ctx.fillStyle="rgba(255,255,255,.28)";ctx.fillRect(x,y,w,w);ctx.strokeStyle="#fff";ctx.lineWidth=2.4;ctx.strokeRect(x,y,w,w);ctx.restore();
+      const t=TIERS[selected.tier],x=offsetX+selected.x*ux,y=offsetY+selected.y*uy,w=t.size*ux,h=t.size*uy;ctx.fillStyle="rgba(255,255,255,.28)";ctx.fillRect(x,y,w,h);ctx.strokeStyle="#fff";ctx.lineWidth=2.4;ctx.strokeRect(x,y,w,h);ctx.restore();
     }
 
     function syncUI(){
-      let used=35;liveItems.forEach(i=>{const s=TIERS[i.tier]?.size||1;used+=s*s});document.getElementById("filledCount").textContent=Math.min(10000,used).toLocaleString("tr-TR");
+      let used=liveItems.reduce((n,i)=>n+(TIERS[i.tier]?.size||1)*(TIERS[i.tier]?.size||1),0);document.getElementById("filledCount").textContent=Math.min(30000,used).toLocaleString("tr-TR");
       const t=TIERS[selected.tier],occ=liveAt(selected.x,selected.y);document.getElementById("selSummary").textContent=`${t.name} (${t.price}) • X:${selected.x} Y:${selected.y}`;
       document.getElementById("selState").textContent=occ?`Dolu (${occ.title})`:"Boş";document.getElementById("selState").style.color=occ?"#fbbf24":"#34d399";
       document.getElementById("btnBuy").textContent=`Kare al - ${t.price}`;document.getElementById("btnBuy").href=SHOPIER[selected.tier];
       document.getElementById("pickSpotLabel").textContent=`Seçili yer: X:${selected.x}, Y:${selected.y} (${t.name})`;draw();
     }
-    function handleTap(cx,cy){const r=canvas.getBoundingClientRect(),u=boardSize/100,x=Math.floor((cx-r.left-offsetX)/u),y=Math.floor((cy-r.top-offsetY)/u);if(x<0||x>=100||y<0||y>=100)return;const occ=liveAt(x,y);if(occ){selected={x:occ.x,y:occ.y,tier:occ.tier};syncUI();openDetail(occ);return}const z=zoneAt(x,y);selected=z?{x:z.x,y:z.y,tier:z.tier}:{x,y,tier:"1x1"};syncUI()}
+    function handleTap(cx,cy){const r=canvas.getBoundingClientRect(),ux=boardWidth/BOARD_COLS,uy=boardHeight/BOARD_ROWS,x=Math.floor((cx-r.left-offsetX)/ux),y=Math.floor((cy-r.top-offsetY)/uy);if(x<0||x>=BOARD_COLS||y<0||y>=BOARD_ROWS)return;const occ=liveAt(x,y);if(occ){selected={x:occ.x,y:occ.y,tier:occ.tier};syncUI();openDetail(occ);return}selected={x,y,tier:"1x1"};syncUI()}
 
     let isPanning=false,moved=false,startX=0,startY=0,startOffX=0,startOffY=0,pinch=0;
     canvas.addEventListener("touchstart",e=>{if(e.touches.length===1){isPanning=true;moved=false;startX=e.touches[0].clientX;startY=e.touches[0].clientY;startOffX=offsetX;startOffY=offsetY}else if(e.touches.length===2){isPanning=false;pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)}},{passive:true});
@@ -230,7 +207,7 @@
 
     function openDetail(i){const t=TIERS[i.tier]||TIERS["1x1"];document.getElementById("detTitle").textContent=i.title;document.getElementById("detBody").innerHTML=`${i.image?`<img src="${i.image}" alt="${i.title}" style="width:100%;max-height:200px;object-fit:cover;border-radius:8px">`:""}<div style="font-size:12px;color:#9ca3af;background:#121318;padding:9px 11px;border-radius:8px">Konum: <strong style="color:#fff">X:${i.x}, Y:${i.y}</strong> • <span style="color:${t.color};font-weight:700">${t.name}</span></div>${i.link?`<a href="${i.link.startsWith("http")?i.link:"https://"+i.link}" target="_blank" rel="noopener" class="submit-btn">Bağlantıya Git ↗</a>`:""}`;document.getElementById("detailModal").classList.add("open")}
     document.getElementById("btnSearch").onclick=()=>{coordX.value=selected.x;coordY.value=selected.y;document.getElementById("searchModal").classList.add("open")};
-    document.getElementById("btnGoCoord").onclick=()=>{const x=Math.max(0,Math.min(99,parseInt(coordX.value||"0"))),y=Math.max(0,Math.min(99,parseInt(coordY.value||"0"))),z=zoneAt(x,y);selected=z?{x:z.x,y:z.y,tier:z.tier}:{x,y,tier:"1x1"};focusTile(selected.x,selected.y,14);syncUI();searchModal.classList.remove("open")};
+    document.getElementById("btnGoCoord").onclick=()=>{const x=Math.max(0,Math.min(BOARD_COLS-1,parseInt(coordX.value||"0"))),y=Math.max(0,Math.min(BOARD_ROWS-1,parseInt(coordY.value||"0")));selected={x,y,tier:"1x1"};focusTile(selected.x,selected.y,14);syncUI();searchModal.classList.remove("open")};
     document.getElementById("btnGoSearch").onclick=()=>{const q=searchBox.value.trim().toLowerCase(),found=liveItems.find(i=>i.title.toLowerCase().includes(q));if(found){selected={x:found.x,y:found.y,tier:found.tier};focusTile(found.x,found.y,14);syncUI();searchModal.classList.remove("open");openDetail(found)}};
 
     document.getElementById("brandLogo").onclick=()=>{adminErr.style.display="none";adminModal.classList.add("open")};
