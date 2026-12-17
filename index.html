@@ -19,7 +19,9 @@
     .brand{border:0;background:none;color:#fff;display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800}
     .brand-grid{display:grid;grid-template-columns:repeat(3,5px);gap:1.5px;width:16.5px;height:16.5px}
     .brand-grid i{background:#fff;border-radius:1px}
+    .counter-group{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
     .counter{font-size:12px;color:var(--muted)}.counter strong{color:#fff}
+    .views-counter{font-size:11px;color:var(--muted);white-space:nowrap}
     .pkg-bar{height:38px;flex:none;display:flex;align-items:center;gap:6px;padding:0 10px;background:#181b23;border-bottom:1px solid var(--line);overflow-x:auto;z-index:20}
     .pkg-bar::-webkit-scrollbar{display:none}
     .pkg-btn{flex:none;height:26px;padding:0 9px;border:1px solid rgba(255,255,255,.14);border-radius:7px;background:#222632;color:#cbd5e1;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px}
@@ -61,7 +63,10 @@
       <span class="brand-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       <span>bizimduvarimiz</span>
     </button>
-    <div class="counter"><strong id="filledCount">0</strong> / 30.000 kare doldu</div>
+    <div class="counter-group">
+      <div class="counter"><strong id="filledCount">0</strong> / 30.000 kare doldu</div>
+      <div class="views-counter" id="viewsCount" aria-live="polite">👁 0 görüntülenme</div>
+    </div>
   </header>
 
   <nav class="pkg-bar" aria-label="Tek kare seçeneği">
@@ -136,6 +141,26 @@
 
   <script>
     const BOARD_COLS=200,BOARD_ROWS=150;
+    const VIEW_COUNT_KEY="bd_total_views_v1",VIEW_SESSION_KEY="bd_view_counted_v1";
+    const viewsCount=document.getElementById("viewsCount");
+    function renderViews(count){viewsCount.textContent=`👁 ${count.toLocaleString("tr-TR")} görüntülenme`}
+    function initializeViews(){
+      let count=0;
+      try{
+        const stored=Number(localStorage.getItem(VIEW_COUNT_KEY));
+        if(Number.isFinite(stored)&&stored>=0)count=stored;
+        if(sessionStorage.getItem(VIEW_SESSION_KEY)!=="1"){
+          count+=1;
+          localStorage.setItem(VIEW_COUNT_KEY,String(count));
+          sessionStorage.setItem(VIEW_SESSION_KEY,"1");
+        }
+      }catch(error){console.error("Görüntülenme sayacı başlatılamadı:",error)}
+      renderViews(count);
+    }
+    window.addEventListener("storage",event=>{
+      if(event.key===VIEW_COUNT_KEY)renderViews(Math.max(0,Number(event.newValue)||0));
+    });
+    initializeViews();
     const SHOPIER={"1x1":"https://www.shopier.com/Bizimduvar/54358724"};
     const TIERS={"1x1":{name:"Tek Kare",size:1,price:"35 TL",color:"#10b981"}};
     const ZONES=[];
